@@ -29,7 +29,6 @@ export const getRecentChat = async(req,res)=>{
 
 export const getSingleChat = async(req,res)=>{
     try{
-          
         const {chatId} = req.params;
 
         const chat = await Chat.findOne({_id:chatId, userId: req.user._id});
@@ -123,7 +122,7 @@ export const deleteChat = async(req,res)=>{
     catch(err){
         console.log(err);
         res.status(500).json({
-            message: "Internal server error"
+            message: "Interna server error"
         })
     }
 }

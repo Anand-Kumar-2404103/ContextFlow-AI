@@ -1,41 +1,36 @@
-import express from "express"
+import dotenv from "dotenv/config";
+import express from "express";
+import cookieParser from "cookie-parser";
+
 import connectDB from "./config/database.js";
-import dotenv from "dotenv"
+import { connectRedis } from "./config/redis.js";
+
 import userRouter from "./routes/userRouter.js";
 import messageRouter from "./routes/messageRouter.js";
-import cookieParser from "cookie-parser";
 import chatRouter from "./routes/chatRouter.js";
-dotenv.config();
 
 const app = express();
-
 
 app.use(express.json());
 app.use(cookieParser());
 
-
-
 app.use("/user", userRouter);
 app.use("/msg", messageRouter);
-app.use("/chat",chatRouter);
+app.use("/chat", chatRouter);
 
-
-const startServer = async ()=>{
-    try{
-        
+const startServer = async () => {
+    try {
         await connectDB();
+        await connectRedis();
 
-       app.listen(process.env.PORT,()=>{
-        console.log(`Server has started listenting at port ${process.env.PORT}`);
-       })
-    }
-    catch(err){
-        console.log(err);
-    }
-}
+        const port = process.env.PORT || 3000;
 
+        app.listen(port, () => {
+            console.log(`Server started listening at port ${port}`);
+        });
+    } catch (error) {
+        console.log("Server startup error:", error);
+    }
+};
 
 startServer();
-
-
-// server start, server listen
